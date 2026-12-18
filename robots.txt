@@ -1,0 +1,10 @@
+# Sri Eminent Tech Solutions — robots.txt
+# Replace "https://your-domain.com" with your live domain before going live.
+
+User-agent: *
+Allow: /
+
+# No pages are blocked. The form endpoint and scripts are public assets,
+# so there is nothing private to hide from crawlers in this static site.
+
+Sitemap: https://your-domain.com/sitemap.xml

@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Sri Eminent Tech Solutions — Animations & Motion
+   - Subtle keyframe motion for the hero, smart-home card and diagrams
+   - Scroll-reveal helpers (activated by main.js via html.reveal-ready)
+   - Honour prefers-reduced-motion
+   ========================================================================== */
+
+/* ------------------------------ Keyframes ------------------------------ */
+@keyframes heroZoom {
+  from { transform: scale(1.09); }
+  to { transform: scale(1); }
+}
+
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(24px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-11px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate(-44%, -56%) scale(1); }
+  50% { transform: translate(-44%, -60%) scale(1.06); }
+}
+
+@keyframes spinSlow {
+  from { transform: translate(-54%, -52%) rotate(0deg); }
+  to { transform: translate(-54%, -52%) rotate(360deg); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(95, 224, 115, .55); }
+  70% { box-shadow: 0 0 0 10px rgba(95, 224, 115, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(95, 224, 115, 0); }
+}
+
+@keyframes galleryItemIn {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes accDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -80; }
+}
+
+@keyframes hubPulse {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.035); opacity: .45; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ------------------------------ Hero entrance ------------------------------ */
+.hero__content > * {
+  animation: heroUp .9s var(--ease) both;
+}
+.hero__content > *:nth-child(1) { animation-delay: .08s; }
+.hero__content > *:nth-child(2) { animation-delay: .18s; }
+.hero__content > *:nth-child(3) { animation-delay: .3s; }
+.hero__content > *:nth-child(4) { animation-delay: .42s; }
+.hero__content > *:nth-child(5) { animation-delay: .54s; }
+
+/* ------------------------------ Scroll reveal ------------------------------
+   main.js adds "reveal-ready" to <html> only when animations are supported
+   and the visitor has not asked for reduced motion. Without JavaScript the
+   content stays fully visible.                                                */
+html.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .75s var(--ease), transform .75s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+html.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal[data-delay="1"] { --reveal-delay: .08s; }
+.reveal[data-delay="2"] { --reveal-delay: .16s; }
+.reveal[data-delay="3"] { --reveal-delay: .24s; }
+.reveal[data-delay="4"] { --reveal-delay: .32s; }
+.reveal[data-delay="5"] { --reveal-delay: .4s; }
+
+/* ------------------------------ Gallery & nav motion ------------------------------ */
+.gallery-item {
+  animation: galleryItemIn .55s var(--ease) both;
+}
+.gallery-item:nth-child(2n) { animation-delay: .05s; }
+.gallery-item:nth-child(3n) { animation-delay: .1s; }
+.gallery-item:nth-child(4n) { animation-delay: .15s; }
+
+/* ------------------------------ Hover polish ------------------------------ */
+.gallery-item__btn:active { transform: translateY(-2px) scale(.99); }
+.product-link:active,
+.related-card:active,
+.info-card:active,
+.video-card:active,
+.range-card:active,
+.project-photo:active { transform: translateY(-1px); }
+.video-card:hover video { filter: saturate(1.05); }
+
+/* ------------------------------ Reduced motion ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.reveal-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__bg img { animation: none; transform: none; }
+  .hero__content > * { animation: none; }
+  .smart-card,
+  .hero__visual::before,
+  .hero__visual::after { animation: none; }
+  .btn:hover,
+  .product-card:hover,
+  .highlight-card:hover,
+  .step:hover,
+  .tst-card:hover,
+  .related-card:hover,
+  .solution-card:hover,
+  .gallery-item__btn:hover,
+  .info-card:hover,
+  .product-link:hover,
+  .capability:hover,
+  .eco-node:hover,
+  .area-chip:hover,
+  .icon-btn:hover,
+  .fab:hover,
+  .video-card:hover,
+  .range-card:hover,
+  .project-photo:hover,
+  .gallery-jump__chip:hover,
+  .video-toggle:hover { transform: none; }
+  .product-card:hover .product-card__media img,
+  .gallery-item__btn:hover img,
+  .solution-card:hover .solution-card__media img,
+  .related-card:hover .related-card__media img,
+  .media-frame:hover img,
+  .support-shot:hover img,
+  .range-card:hover .range-card__media img,
+  .project-photo:hover .project-photo__media img { transform: none; }
+  .video-card:hover video { filter: none; }
+}
