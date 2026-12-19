@@ -75,6 +75,60 @@
   ]
 }
 </script>
+
+<style>
+    /* Thumbnail image styling */
+    .thumbnail {
+      width: 250px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .thumbnail:hover {
+      opacity: 0.8;
+    }
+
+    /* Dark overlay background */
+    .mymodal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Full-size image inside the modal */
+    .modal-content {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Close ('X') button */
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #ffffff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .close-btn:hover {
+      color: #cccccc;
+    }
+  </style>
+
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -147,27 +201,28 @@
       <div class="container page-hero__inner">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><span aria-current="page">Testimonials</span></li></ol></nav>
         <h1 id="page-title">What Homeowners Say</h1>
-        <p>We are building this page with feedback from our customers. The cards below are sample placeholders that show how genuine reviews will appear once collected.</p><ul class="page-hero__chips"><li class="chip"><i data-lucide="info" aria-hidden="true"></i> Sample placeholders</li><li class="chip"><i data-lucide="shield-check" aria-hidden="true"></i> Genuine feedback only</li></ul>
+        <p>We are building this page with real feedback from our customers. The cards below show genuine reviews from Google.</p><ul class="page-hero__chips"><li class="chip"><i data-lucide="info" aria-hidden="true"></i> Original Reviews</li><li class="chip"><i data-lucide="shield-check" aria-hidden="true"></i> Genuine feedback only</li></ul>
       </div>
     </section>
     <!-- Notice -->
     <section class="section section--white" aria-labelledby="tst-title">
       <div class="container">
-        <div class="tst-notice hidden role="note">
+        <!-- <div class="tst-notice reveal role="note">
           <span class="tst-notice__icon"><i data-lucide="triangle-alert" aria-hidden="true"></i></span>
           <div>
             <strong>Sample placeholders &mdash; not genuine customer reviews</strong>
             <p>All feedback cards on this page are <strong>sample placeholders</strong> created to demonstrate the layout. They are not real reviews, and no claims are made about real customers or results. Before launch, replace them with genuine, permission-approved feedback from real customers &mdash; or remove the cards and keep this page as an invitation to share feedback.</p>
           </div>
-        </div>
-
-        <!-- <div class="section-head reveal">
-          <span class="eyebrow">Customer Feedback</span>
-          <h2 id="tst-title">Feedback Cards &mdash; Sample Layout</h2>
-          <p class="section-head__lead">Each card shows where a customer&rsquo;s name, star rating, product or service reference and comments will be displayed.</p>
         </div> -->
 
-        <div class="tst-grid">
+        <div class="section-head reveal">
+          <span class="eyebrow">Customer Feedback</span>
+          <!-- <h2 id="tst-title">Feedback Cards &mdash; Sample Layout</h2> -->
+          <!-- <p class="section-head__lead">Each card shows where a customer&rsquo;s name, star rating, product or service reference and comments will be displayed.</p> -->
+        </div>
+
+        <!-- <div class="tst-grid"> -->
+        <div class="reveal">
         <!-- Sample placeholder card: replace with a genuine, permission-approved customer review before launch. -->
             <script src="https://business.repu.ai/widget/reviews.js" async></script>
             <div data-repu-inline="d5c58896ac5da0b7"></div>
@@ -185,8 +240,9 @@
             <p class="lead">Genuine feedback helps other homeowners choose the right products and helps us keep improving. If Sri Eminent Tech Solutions has installed or supported your home automation or security setup, we would be grateful if you shared your experience.</p>
             <p>Send us your feedback by phone, email or WhatsApp. We will only publish reviews with your permission, and we never write reviews on a customer&rsquo;s behalf.</p>
             <div class="split__actions" style="margin-top:1.4rem;">
-              <a class="btn btn--primary" href="contact.html#enquiry">Share Feedback <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+              <a class="btn btn--primary" href="https://g.page/r/Cb6_tpFpUwRuEAE/review">Share Feedback <i data-lucide="arrow-right" aria-hidden="true"></i></a>
               <a href="#" data-whatsapp data-wa-message="Hello Sri Eminent Tech Solutions, I would like to share my feedback about your product and service." class="btn btn--green"><i data-lucide="message-circle" aria-hidden="true"></i> WhatsApp Us</a>
+              <a href="assets/images/review_qr.png" class="btn btn--outline modal-trigger"><i data-lucide="qr-code" aria-hidden="true"></i>Scan QR Code</a>
             </div>
           </div>
           <div class="split__media reveal" data-delay="1">
@@ -303,6 +359,50 @@
     <button class="fab fab--top" type="button" data-back-to-top aria-label="Back to top"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
     <a href="#" data-whatsapp data-wa-message="Hello Sri Eminent Tech Solutions, I would like to know more about your home automation and security solutions. Please share more details." class="fab fab--wa" aria-label="Chat with Sri Eminent Tech Solutions on WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
   </div>
+
+  <div id="imageModal" class="mymodal">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <img class="modal-content" id="modalImg" alt="Full Size View">
+  </div>
+
+
+  <script>
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.getElementById("closeBtn");
+    const triggers = document.querySelectorAll(".modal-trigger");
+
+    // Attach click event to all links with class "modal-trigger"
+    triggers.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault(); // Stops the link from navigating away
+        modal.style.display = "flex";
+        modalImg.src = this.href; // Grabs the image URL from the <a> href
+        console.info(this.href);
+
+      });
+    });
+
+    // Close modal when clicking the 'X' button
+    closeBtn.onclick = function () {
+      modal.style.display = "none";
+    };
+
+    // Close modal when clicking outside the image
+    modal.onclick = function (event) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+
+    // Close modal when pressing the Escape key
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+
 
   <!-- Scripts -->
   <script src="assets/js/vendor/lucide.min.js" defer></script>

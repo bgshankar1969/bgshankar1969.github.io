@@ -51,7 +51,7 @@
        All WhatsApp buttons on the site update automatically.
     ------------------------------------------- */
     whatsapp: {
-      number: '', // <-- e.g. '919876543210' (country code + number, digits only)
+      number: '86392 15918', // <-- e.g. '919876543210' (country code + number, digits only)
       defaultMessage: 'Hello Sri Eminent Tech Solutions, I would like to know more about your home automation and security solutions. Please share more details.'
     },
 
@@ -82,7 +82,7 @@
        and the embed and directions links will use them automatically.
     ---------------------------------------------- */
     map: {
-      coordinates: '', // e.g. '17.00050,81.80400' — leave empty until verified
+      coordinates: '16.996184469630258, 81.79922038303238', // e.g. '17.00050,81.80400' — leave empty until verified
       zoom: 16,
       embedQuery: 'ANU Enclave, 2nd Floor, D.No: 14-194/F2, Sai Brundawan Layout, Rajahmundry, Andhra Pradesh 533107, India'
     },
@@ -96,7 +96,8 @@
        message with phone/email alternatives. It will NEVER fake success.
     -------------------------------------------------------- */
     enquiry: {
-      endpoint: '',
+      // endpoint: 'https://formsubmit.co/occasional.catfish.lqca@hidingpost.net',
+      endpoint: 'https://formspree.io/f/xljnwkjb',
       timeoutMs: 15000
     },
 
