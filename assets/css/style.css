@@ -563,7 +563,7 @@ input, select, textarea, button { font-family: inherit; font-size: 1rem; }
 .nav-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 890;
   background: rgba(8, 19, 33, .58);
   opacity: 0;
   visibility: hidden;
