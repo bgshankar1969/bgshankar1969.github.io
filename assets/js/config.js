@@ -69,8 +69,8 @@
     ----------------------------------------------------------- */
     social: {
       facebook: '',
-      instagram: '',
-      youtube: '',
+      instagram: 'https://www.instagram.com/p/DhM92b7sknO/?fqnt=cWZlY3BudDZ0b293',
+      youtube: 'https://www.youtube.com/@srieminenttechsolution',
       linkedin: '',
       twitter: ''
     },
